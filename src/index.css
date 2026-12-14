@@ -1,3 +1,222 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #5f3929;
+  background: #f9f5f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.farewell-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(198, 151, 126, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 85%, rgba(111, 67, 48, 0.14), transparent 30%),
+    #f9f5f1;
+}
+
+.farewell-page::before {
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(111, 67, 48, 0.18);
+  border-radius: 28px;
+  content: '';
+  pointer-events: none;
+}
+
+.farewell-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 720px);
+  padding: clamp(36px, 7vw, 76px) clamp(24px, 8vw, 88px);
+  border: 1px solid rgba(111, 67, 48, 0.16);
+  border-radius: 28px;
+  background: rgba(255, 252, 249, 0.86);
+  box-shadow: 0 24px 80px rgba(95, 57, 41, 0.12);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  animation: card-appear 900ms ease-out both;
+}
+
+.farewell-logo {
+  display: block;
+  width: min(100%, 310px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.farewell-divider {
+  width: 72px;
+  height: 1px;
+  margin: 28px auto 30px;
+  background: #c28f76;
+}
+
+.farewell-eyebrow {
+  margin: 0 0 18px;
+  color: #bd876d;
+  font-family: Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.farewell-card h1 {
+  margin: 0;
+  color: #633b2b;
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.farewell-message {
+  max-width: 520px;
+  margin: 24px auto 0;
+  color: #79513f;
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  line-height: 1.6;
+}
+
+.farewell-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: min(100%, 320px);
+  margin-top: 36px;
+  padding: 17px 26px;
+  border: 1px solid #bd8a72;
+  border-radius: 999px;
+  background: #bd8a72;
+  color: #fffaf7;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.farewell-button span {
+  font-size: 1.35rem;
+  line-height: 0;
+  transition: transform 180ms ease;
+}
+
+.farewell-button:hover {
+  background: #a97159;
+  box-shadow: 0 12px 24px rgba(111, 67, 48, 0.2);
+  transform: translateY(-3px);
+}
+
+.farewell-button:hover span {
+  transform: translateX(4px);
+}
+
+.farewell-button:focus-visible {
+  outline: 3px solid rgba(111, 67, 48, 0.35);
+  outline-offset: 5px;
+}
+
+.farewell-heart {
+  margin: 30px 0 0;
+  color: #b87667;
+  font-family: Arial, sans-serif;
+  font-size: 1.55rem;
+  animation: heart-pulse 2.4s ease-in-out infinite;
+}
+
+.farewell-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(4px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.farewell-glow-one {
+  top: -120px;
+  left: -90px;
+  background: #d9ad97;
+}
+
+.farewell-glow-two {
+  right: -100px;
+  bottom: -130px;
+  background: #8d5b45;
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heart-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 560px) {
+  .farewell-page {
+    padding: 20px 14px;
+  }
+
+  .farewell-page::before {
+    inset: 10px;
+    border-radius: 20px;
+  }
+
+  .farewell-card {
+    border-radius: 22px;
+  }
+
+  .farewell-button {
+    width: 100%;
+    padding-inline: 18px;
+    font-size: 0.86rem;
+  }
+}
